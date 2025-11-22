@@ -5,7 +5,7 @@
 // To configure the backend URL use ONE of the following options before loading the page:
 // 1) In a build/hosting env (Next.js/Vercel) set NEXT_PUBLIC_API_URL and it will be available at runtime.
 // 2) For plain static hosting, set a global variable in a script tag before this bundle loads:
-//      <script>window.NEXT_PUBLIC_API_URL = 'https://your-backend.example.com'</script>
+//      <script>window.NEXT_PUBLIC_API_URL = 'https://myapi1-five.vercel.app/'</script>
 // 3) Otherwise it will fallback to http://localhost:3000
 
 import React, { useState, useEffect } from 'react';
@@ -390,3 +390,4 @@ function Footer() {
     </div>
   );
 }
+<script>window.NEXT_PUBLIC_API_URL = 'https://myapi1-five.vercel.app/'</script>
