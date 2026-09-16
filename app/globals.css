@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-base: #0e1116;
+  --c-surface: #171b24;
+  --c-surface-2: #1e2330;
+  --c-ink: #edeae2;
+  --c-dim: #9aa0ac;
+  --c-line: #2a2f3b;
+  --brass: #c9a227;
+  --brass-soft: #e3c566;
+  --emerald: #2f6f62;
+  --rust: #b23b3b;
+  --font-fraunces: 'Fraunces';
+  --font-manrope: 'Manrope';
+}
+
+[data-theme='light'] {
+  --c-base: #f4f2ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #f0ede4;
+  --c-ink: #1c2029;
+  --c-dim: #5d6470;
+  --c-line: #ddd8ca;
+  --brass: #a07f14;
+  --brass-soft: #8f7318;
+  --emerald: #235c50;
+  --rust: #a33434;
+}
+
+html { color-scheme: dark; }
+html[data-theme='light'] { color-scheme: light; }
+
+body {
+  background: var(--c-base);
+  color: var(--c-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::selection { background: rgba(201, 162, 39, 0.35); }
+
+/* ---------- scrollbars ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--c-line); border-radius: 8px; }
+
+/* ---------- surfaces ---------- */
+.vault-card {
+  background: linear-gradient(160deg, var(--c-surface) 0%, var(--c-surface-2) 100%);
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+}
+.vault-card-flat {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+}
+.brass-border-glow { box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.4), 0 10px 34px -14px rgba(201, 162, 39, 0.28); }
+
+/* ---------- buttons ---------- */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 select-none;
+  border: 1px solid transparent;
+}
+.btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-brass {
+  background: linear-gradient(135deg, var(--brass) 0%, #a8851b 100%);
+  color: #14100a;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 26px -12px rgba(201, 162, 39, 0.55);
+}
+.btn-brass:hover:not(:disabled) { box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 14px 34px -10px rgba(201, 162, 39, 0.7); filter: brightness(1.06); }
+
+.btn-ghost { background: transparent; color: var(--c-ink); border-color: var(--c-line); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--brass); color: var(--brass-soft); background: rgba(201, 162, 39, 0.06); }
+
+.btn-danger { background: color-mix(in srgb, var(--rust) 16%, transparent); color: var(--rust); border-color: color-mix(in srgb, var(--rust) 45%, transparent); }
+.btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--rust) 26%, transparent); }
+
+.btn-emerald { background: color-mix(in srgb, var(--emerald) 20%, transparent); color: color-mix(in srgb, var(--emerald) 55%, white); border-color: color-mix(in srgb, var(--emerald) 50%, transparent); }
+.btn-emerald:hover:not(:disabled) { background: color-mix(in srgb, var(--emerald) 30%, transparent); }
+
+.btn-locked { background: repeating-linear-gradient(45deg, rgba(154, 160, 172, 0.08) 0 6px, transparent 6px 12px); }
+
+/* ---------- inputs ---------- */
+.field {
+  @apply w-full rounded-xl px-3.5 py-2.5 text-sm transition-colors;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+.field:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15); }
+.field::placeholder { color: var(--c-dim); }
+
+/* ---------- misc ---------- */
+.hairline { border-color: var(--c-line); }
+.text-dim { color: var(--c-dim); }
+
+.focus-ring:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 10px; }
+
+@keyframes otpPop { 0% { transform: scale(0.85); opacity: 0; letter-spacing: 0.5em; } 100% { transform: scale(1); opacity: 1; letter-spacing: 0.18em; } }
+.otp-pop { animation: otpPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
